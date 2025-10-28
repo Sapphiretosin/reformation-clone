@@ -1,9 +1,13 @@
 import React from "react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
+import Hero2 from "./components/Hero2";
+import Hero3 from "./components/Hero3";
+import CollectionSection from "./components/CollectionSection";
+import Footer from "./components/Footer";
 import "./index.css";
+import "./custom.css";
 
-// Image imports — adjust extensions to match your actual files
 import zahara from "./assets/zahara-dress.webp";
 import stassie from "./assets/stassie-t-strap-pump.webp";
 import lilibeth from "./assets/lilibeth-silk-dress.webp";
@@ -17,30 +21,45 @@ import dateNight from "./assets/date-night.jpeg";
 import bestsellers from "./assets/bestsellers.jpeg";
 import shoe from "./assets/shoes.jpeg";
 
-
-// Product array
 const products = [
-  { img: zahara, title: "Zahara Dress", price: "₦ 522,400" },
-  { img: stassie, title: "Stassie T-strap Pump", price: "₦ 474,600" },
-  { img: lilibeth, title: "Lilibeth Silk Dress", price: "₦ 474,600" },
-  { img: ivan, title: "Ivan Silk Dress", price: "₦ 474,600" },
-  { img: irene, title: "Irene Cashmere Sweater & Scarf Set", price: "₦ 347,200" },
-  { img: frankie, title: "Frankie Silk Dress", price: "₦ 474,600" },
-  { img: chloe, title: "Chloe Two Piece", price: "₦ 474,600" },
-  { img: camela, title: "Camela Dress", price: "₦ 554,200" },
-  { img: shoe, title: "Shoes", price: "₦ 300,000" },
-  { img: newCollection, title: "New", price: "₦ 400,000" },
-  { img: dateNight, title: "Date Night", price: "₦ 450,000" },
-  { img: bestsellers, title: "Bestsellers", price: "₦ 480,000" },
+  { img: zahara, title: "Zahara Dress", price: "₦522,400" },
+  { img: stassie, title: "Stassie T-Strap Pump", price: "₦474,600" },
+  { img: lilibeth, title: "Lilibeth Silk Dress", price: "₦474,600" },
+  { img: ivan, title: "Ivan Silk Dress", price: "₦474,600" },
+  { img: irene, title: "Irene Cashmere Set", price: "₦347,200" },
+  { img: frankie, title: "Frankie Silk Dress", price: "₦474,600" },
+  { img: chloe, title: "Chloe Two Piece", price: "₦474,600" },
+  { img: camela, title: "Camela Dress", price: "₦554,200" },
+  { img: shoe, title: "Shoes", price: "₦300,000" },
+  { img: newCollection, title: "New", price: "₦400,000" },
+  { img: dateNight, title: "Date Night", price: "₦450,000" },
+  { img: bestsellers, title: "Bestsellers", price: "₦480,000" },
 ];
 
 export default function App() {
   return (
     <div className="min-h-screen bg-gray-50">
       <Navbar />
-      <Hero />  {/* Hero section */}
+      <Hero />
+      <Hero2 />
+      <Hero3 />
 
+      {/* Reformation-style alternating collection sections */}
+      <CollectionSection
+        image={zahara}
+        title="Modern, Elegant & Sustainable"
+        text="Our new collection blends timeless design with low-impact materials."
+      />
+      <CollectionSection
+        image={ivan}
+        title="Silk Staples"
+        text="Beautifully crafted silk pieces made to last for every season."
+        reverse
+      />
+
+      {/* Product Grid */}
       <main className="px-4 md:px-16 py-8">
+        <h2 className="text-3xl font-bold mb-8 text-center">Our Best Picks</h2>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
           {products.map((product, index) => (
             <div
@@ -62,8 +81,9 @@ export default function App() {
           ))}
         </div>
       </main>
+
+      {/* 👇 Add Footer here */}
+      <Footer />
     </div>
   );
 }
-
-
